@@ -57,6 +57,18 @@ void addIntToStartOfList(LinkedList *list, int value)
   // consider all edge cases such as when list->head is or is not null AND
   // consider all edge cases such as when list->tail is or is not null.
   // Visualizing the problem with a box and pointer diagram can help.
+  Node *p = new Node;
+  p->data = value;
+  p->next = nullptr;
+  if (list->head == NULL){
+    list->head = p;
+    list->tail = p;
+  }
+  else {
+    p->next = list->head;
+    list->head = p;
+  }
+  
 }
 
 // list: ptr to a linked list of Node (each with int data, and Node * next)
