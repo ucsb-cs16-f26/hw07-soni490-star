@@ -11,25 +11,40 @@ void addIntToEndOfList(LinkedList *list, int value)
   // TODO:
   // (1) Allocate a new node.  p will point to it.
 
-  p = NULL; // THIS IS PLACE-HOLDER LINE OF CODE.  DELETE IT AND REPLACE IT.
+  p = new Node;
 
   // (2) Set p's data field to the value passed in
 
-  // (3) Set p's next field to NULL
+  p->data = value;
 
+  // (3) Set p's next field to NULL
+  p->next = NULL;
+  
   if (list->head == NULL)
   {
 
     // (4) Make both head and tail of this list point to p
+    list->head = p;
+    list->tail = p;
+
   }
   else
   {
 
     // Add p at the end of the list.
+    Node *temp = list->head;
+    while (temp->next){
+      temp = temp->next;
+    }
+    
 
     // (5) The current node at the tail? Make it point to p instead of NULL
 
+    temp->next = p;
+
     // (6) Make the tail of the list be p now.
+
+    list->tail = p;
   }
 }
 
