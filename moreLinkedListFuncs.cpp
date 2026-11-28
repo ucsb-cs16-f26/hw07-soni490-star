@@ -117,7 +117,7 @@ Node *pointerToMin(LinkedList *list)
   assert(list != NULL);
   assert(list->head != NULL);
 
-  int temp = list->head->data; // head value
+  int temp = list->head->data; 
   Node *curr = list->head->next;
   Node *result = list->head;
   while (curr){
@@ -145,10 +145,16 @@ int largestValue(LinkedList *list)
   assert(list != NULL);
   assert(list->head != NULL);
 
-  // TODO: Insert code here to calculate and return
-  //   largest value in list (which may not be unique).
+  int temp = list->head->data;
+  Node *curr = list->head->next;
+  while (curr){
+    if (temp<curr->data){
+      temp = curr->data;
+    }
+    curr = curr->next;
+  }
 
-  return -42; // STUB!  Replace this line with correct code
+  return temp; 
 }
 
 // list: ptr to a linked list of Node (each with int data, and Node * next)
@@ -164,8 +170,16 @@ int smallestValue(LinkedList *list)
   assert(list != NULL);
   assert(list->head != NULL);
 
-  // TODO: Insert code here to calculate and return
-  //   smallest value in list (which may not be unique).
+  int temp = list->head->data;
+  Node *curr = list->head->next;
+  while (curr){
+    if (temp>curr->data){
+      temp = curr->data;
+    }
+    curr = curr->next;
+  }
+
+  return temp;
 
   return -42; // STUB!  Replace this line with correct code
 }
