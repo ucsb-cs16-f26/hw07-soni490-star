@@ -180,8 +180,6 @@ int smallestValue(LinkedList *list)
   }
 
   return temp;
-
-  return -42; // STUB!  Replace this line with correct code
 }
 
 // list: ptr to a linked list of Node (each with int data, and Node * next)
@@ -196,9 +194,16 @@ int sum(LinkedList *list)
   //  so does not need to do error checking for these conditions.
 
   assert(list != NULL);
+  if (list->head==NULL){
+    return 0;
+  }
 
-  // TODO: Insert code here to calculate and return
-  //   sum of all values in list (0 if there are none).
+  int sum = 0;
+  Node *curr = list->head;
+  while (curr){
+    sum+=curr->data;
+    curr = curr->next;
+  }
 
-  return -42; // STUB!  Replace this line with correct code
+  return sum;
 }
