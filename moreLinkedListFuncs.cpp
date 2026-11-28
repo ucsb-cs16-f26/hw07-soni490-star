@@ -86,10 +86,19 @@ Node *pointerToMax(LinkedList *list)
   assert(list != NULL);
   assert(list->head != NULL);
 
-  // TODO: Insert code here to calculate and return
-  //   value of pointer to max element (first one if ties.)
+  int temp = list->head->data; // head value
+  Node *curr = list->head->next;
+  Node *result = list->head;
+  while (curr){
+    if (temp<curr->data){
+      temp = curr->data;
+      result = curr;
+    }
+    curr = curr->next;
+  }
+  
 
-  return NULL; // STUB!  Replace this line with correct code
+  return result;
 }
 
 // list: ptr to a linked list of Node (each with int data, and Node * next)
@@ -108,11 +117,18 @@ Node *pointerToMin(LinkedList *list)
   assert(list != NULL);
   assert(list->head != NULL);
 
-  // TODO: Insert code here to calculate and return
-  //   value of pointer to min element
-  //   (first one such value that occurs if there are ties.)
+  int temp = list->head->data; // head value
+  Node *curr = list->head->next;
+  Node *result = list->head;
+  while (curr){
+    if (temp>curr->data){
+      temp = curr->data;
+      result = curr;
+    }
+    curr = curr->next;
+  }
 
-  return NULL; // STUB!  Replace this line with correct code
+  return result; // STUB!  Replace this line with correct code
 }
 
 // list: ptr to a linked list of Node (each with int data, and Node * next)
